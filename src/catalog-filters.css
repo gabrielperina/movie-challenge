@@ -1,0 +1,280 @@
+.catalog-filter-tools{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(130px,1fr));gap:10px;margin:0 0 13px}
+.catalog-filter-tools>label{display:grid;align-content:start;gap:6px;color:#bdb1b7;font-size:10px;min-width:0}
+.catalog-filter-tools>label>span{font-size:10px;color:#bdb1b7}
+.catalog-filter-tools input,.catalog-filter-tools select{width:100%;min-width:0;box-sizing:border-box;background:#0c0b0e;border:1px solid #3a323a;border-radius:6px;padding:10px;color:#f3ecee;font:inherit;font-size:11px;outline:none}
+.catalog-filter-tools input:focus,.catalog-filter-tools select:focus{border-color:#a74756}
+.catalog-search-field>div{display:flex;align-items:center;gap:8px;background:#0c0b0e;border:1px solid #3a323a;border-radius:6px;padding:0 10px;color:#958890}
+.catalog-search-field>div:focus-within{border-color:#a74756}
+.catalog-search-field input{border:0;background:transparent;padding-left:0}
+.catalog-filter-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px 0;border-top:1px solid #302831;border-bottom:1px solid #302831;color:#a99da3;font-size:9px;line-height:1.5}
+.catalog-filter-summary strong{color:#e9dfe4;font-weight:700}
+.catalog-filter-summary .admin-quiet{font-size:9px;padding:6px 8px}
+@media(max-width:760px){.catalog-filter-tools{grid-template-columns:1fr}.catalog-filter-summary{align-items:flex-start;flex-direction:column}}
+
+.catalog-review-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.catalog-review-shortcuts .admin-secondary{font-size:10px;padding:8px 11px}
+.catalog-review-shortcuts button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.catalog-review-shortcuts{display:grid;grid-template-columns:1fr}.catalog-review-shortcuts button{width:100%}}
+
+/* Etapa 6.12: ordenação, paginação e exclusão segura de drafts */
+.catalog-filter-tools{grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(120px,1fr))}
+.admin-movie-row-wrap{display:flex;align-items:stretch;gap:7px;border-bottom:1px solid #302831;padding:3px 0}
+.admin-movie-row-wrap.active{background:rgba(167,71,86,.08)}
+.admin-movie-row-wrap .admin-movie-row{flex:1;min-width:0;border:0;border-bottom:0;background:transparent}
+.catalog-delete-draft{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(190,82,94,.4);border-radius:6px;background:rgba(120,35,47,.12);color:#e58b96;padding:7px 9px;font:inherit;font-size:10px;cursor:pointer;white-space:nowrap}
+.catalog-delete-draft:hover:not(:disabled){background:rgba(150,42,55,.25);border-color:#b95060}
+.catalog-delete-draft:disabled{opacity:.45;cursor:not-allowed}
+.detail-delete{margin-right:8px}
+.catalog-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #302831;color:#bdb1b7;font-size:10px}
+.catalog-pagination label,.catalog-pagination>div{display:flex;align-items:center;gap:8px}
+.catalog-pagination select{background:#0c0b0e;color:#f3ecee;border:1px solid #3a323a;border-radius:6px;padding:7px}
+.catalog-pagination .admin-secondary{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;font-size:10px}
+@media(max-width:760px){.catalog-filter-tools{grid-template-columns:1fr}.catalog-pagination{align-items:flex-start;flex-direction:column}.catalog-pagination>div{width:100%;justify-content:space-between}}
+
+
+/* Etapa 6.13: triagem de candidatos TMDB */
+.tmdb-candidates-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tmdb-candidates-toolbar h3{margin:0}
+.tmdb-candidates-toolbar label{display:flex;align-items:center;gap:7px;color:#a99da3;font-size:10px}
+.tmdb-candidates-toolbar select{background:#0c0b0e;color:#f3ecee;border:1px solid #3a323a;border-radius:6px;padding:7px 9px;font:inherit;font-size:10px}
+.tmdb-candidate-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.tmdb-candidate-actions .admin-secondary,.tmdb-reject-button{display:inline-flex;align-items:center;gap:5px;font-size:9px;padding:8px 10px;white-space:nowrap}
+.tmdb-reject-button{border:1px solid rgba(190,82,94,.4);border-radius:6px;background:rgba(120,35,47,.12);color:#e58b96;cursor:pointer}
+.tmdb-reject-button:hover:not(:disabled){background:rgba(150,42,55,.25);border-color:#b95060}
+.tmdb-reject-button:disabled{opacity:.45;cursor:not-allowed}
+.tmdb-status-chip{display:inline-flex;align-items:center;border:1px solid #3a323a;border-radius:5px;padding:6px 8px;color:#a99da3;font-size:9px}
+@media(max-width:560px){.tmdb-candidate-row{align-items:flex-start;flex-direction:column}.tmdb-candidate-actions{justify-content:flex-start;width:100%}}
+
+/* Etapa 6.14: manutenção das imagens do catálogo, inclusive filmes aprovados */
+.admin-image-management-row{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid #302831}
+.admin-image-management-preview{display:flex;align-items:center;gap:10px;min-width:0}
+.admin-image-management-preview>img{width:100px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid #3a323a;background:#0c0b0e}
+.admin-image-management-preview>div{display:grid;gap:5px;min-width:0}
+.admin-image-management-preview strong{font-size:11px;color:#f3ecee}
+.admin-image-management-preview small{font-size:9px;color:#9f929a;overflow-wrap:anywhere}
+.admin-image-status{display:inline-flex;width:max-content;border-radius:5px;padding:4px 7px;font-size:9px;text-transform:capitalize}
+.admin-image-status.approved{background:rgba(53,143,94,.14);border:1px solid rgba(69,166,112,.4);color:#83d7a5}
+.admin-image-status.pending{background:rgba(185,139,55,.12);border:1px solid rgba(185,139,55,.35);color:#e1bd73}
+.admin-image-status.rejected{background:rgba(190,82,94,.12);border:1px solid rgba(190,82,94,.35);color:#e58b96}
+.admin-image-management-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.admin-image-management-actions .admin-secondary,.admin-image-management-actions .catalog-delete-draft{font-size:9px;padding:7px 9px}
+.admin-image-edit-form{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border:1px solid #42353f;border-radius:8px;background:#100e12}
+.admin-image-edit-form label{display:grid;gap:5px;color:#bdb1b7;font-size:10px;min-width:0}
+.admin-image-edit-form label:first-child{grid-column:1/-1}
+.admin-image-edit-form input,.admin-image-edit-form select{width:100%;box-sizing:border-box;background:#0b0a0d;color:#f3ecee;border:1px solid #3a323a;border-radius:6px;padding:9px;font:inherit;font-size:10px}
+.admin-image-edit-form input:focus,.admin-image-edit-form select:focus{outline:none;border-color:#a74756}
+.admin-image-edit-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
+.admin-image-edit-actions button{font-size:10px;padding:8px 10px}
+.admin-image-edit-form>small{grid-column:1/-1;color:#b99b6a;font-size:9px;line-height:1.5}
+@media(max-width:600px){.admin-image-management-row{grid-template-columns:1fr}.admin-image-management-actions{justify-content:flex-start}.admin-image-edit-form{grid-template-columns:1fr}.admin-image-edit-form label:first-child{grid-column:auto}.admin-image-edit-actions,.admin-image-edit-form>small{grid-column:auto}.admin-image-management-preview>img{width:86px}}
+
+/* Manutenção de dicas e curiosidades */
+.catalog-text-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #302831}
+.catalog-text-item>span{display:grid;gap:5px;min-width:0;flex:1}
+.catalog-text-item>span strong{color:#f3ecee;font-size:12px}
+.catalog-text-item>span small{color:#c8bbc2;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.catalog-text-item>span em{color:#b99b6a;font-size:10px;font-style:normal;text-transform:capitalize}
+.catalog-text-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex-shrink:0}
+.catalog-text-actions button,.catalog-text-edit button{border:1px solid #51434d;border-radius:6px;background:#171319;color:#eee4e9;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}
+.catalog-text-actions button:hover:not(:disabled),.catalog-text-edit button:hover:not(:disabled){border-color:#a74756}
+.catalog-text-actions button:disabled,.catalog-text-edit button:disabled{opacity:.45;cursor:not-allowed}
+.catalog-text-actions .catalog-text-delete{border-color:rgba(190,82,94,.4);color:#e58b96;background:rgba(120,35,47,.12)}
+.catalog-text-edit{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;width:100%}
+.catalog-text-edit textarea,.catalog-text-edit input,.catalog-text-edit select{box-sizing:border-box;width:100%;min-width:0;background:#0b0a0d;color:#f3ecee;border:1px solid #3a323a;border-radius:6px;padding:9px;font:inherit;font-size:12px}
+.catalog-text-edit textarea{grid-column:1/-1;resize:vertical;line-height:1.5}
+.catalog-text-edit label{display:grid;gap:5px;color:#bdb1b7;font-size:11px}
+.catalog-text-edit>div{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:560px){.catalog-text-item{flex-direction:column}.catalog-text-actions{justify-content:flex-start;width:100%}.catalog-text-edit{grid-template-columns:1fr}}
+
+/* Etapa 7.4 — legibilidade ampliada do painel administrativo */
+.admin-shell{font-size:15px}
+.admin-shell .admin-topbar{max-width:1560px;min-height:88px}
+.admin-shell .admin-content{max-width:1560px;padding-top:54px}
+.admin-shell .admin-status{font-size:12px;letter-spacing:1px}
+.admin-shell .admin-heading .eyebrow{font-size:12px;letter-spacing:1.3px}
+.admin-shell .admin-heading p,.admin-shell .admin-login>p{font-size:16px;line-height:1.65}
+.admin-shell .admin-stat{padding:22px}
+.admin-shell .admin-stat small{font-size:13px;line-height:1.45;margin-bottom:9px}
+.admin-shell .admin-stat strong{font-size:34px;line-height:1.1}
+.admin-shell .admin-panel{padding:clamp(24px,2.2vw,32px);border-radius:13px}
+.admin-shell .admin-panel h2{font-size:21px;line-height:1.3;margin-bottom:22px}
+.admin-shell .admin-content-grid{gap:20px;margin-top:22px}
+.admin-shell .admin-content-grid section{padding:18px;border-radius:10px}
+.admin-shell .admin-content-grid h3{font-size:16px;line-height:1.35;margin-bottom:15px}
+.admin-shell .admin-form label,.admin-shell .admin-login label,
+.admin-shell .admin-stack-form label,.admin-shell .tmdb-position-label,
+.admin-shell .admin-image-edit-form label{font-size:13px;line-height:1.45;gap:7px}
+.admin-shell .admin-form input,.admin-shell .admin-form textarea,.admin-shell .admin-form select,
+.admin-shell .admin-stack-form input,.admin-shell .admin-stack-form textarea,.admin-shell .admin-stack-form select,
+.admin-shell .admin-inline-form input,.admin-shell .admin-token-field input,
+.admin-shell .catalog-filter-tools input,.admin-shell .catalog-filter-tools select,
+.admin-shell .catalog-text-edit textarea,.admin-shell .catalog-text-edit input,.admin-shell .catalog-text-edit select,
+.admin-shell .admin-image-edit-form input,.admin-shell .admin-image-edit-form select{
+  font-size:15px;
+  line-height:1.45;
+  min-height:46px;
+  padding:12px 13px;
+}
+.admin-shell .admin-form textarea,.admin-shell .admin-stack-form textarea,
+.admin-shell .catalog-text-edit textarea{min-height:92px}
+.admin-shell .admin-form,.admin-shell .admin-stack-form{gap:15px}
+.admin-shell .admin-primary,.admin-shell .admin-secondary,
+.admin-shell .admin-quiet,.admin-shell .admin-approval button,
+.admin-shell .admin-form button,.admin-shell .catalog-delete-draft{
+  min-height:44px;
+  padding:10px 14px;
+  font-size:13px;
+  line-height:1.3;
+}
+.admin-shell .admin-quiet{font-size:12.5px}
+.admin-shell .admin-heading .admin-quiet{min-height:42px}
+.admin-shell .admin-movie-row{padding:15px 14px;gap:14px}
+.admin-shell .admin-movie-row strong{font-size:14px;line-height:1.4}
+.admin-shell .admin-movie-row small{font-size:12px;line-height:1.5;color:#b3a8af}
+.admin-shell .admin-movie-row i{font-size:11px;padding:6px 8px}
+.admin-shell .admin-empty,.admin-shell .admin-footnote{font-size:12.5px;line-height:1.6}
+.admin-shell .admin-detail-heading h2{font-size:24px;line-height:1.3}
+.admin-shell .admin-detail-heading h2 small{font-size:15px}
+.admin-shell .admin-detail-heading p{font-size:13px;line-height:1.5}
+.admin-shell .admin-list-item,.admin-shell .admin-review-item{font-size:13px;line-height:1.5;padding:11px 0}
+.admin-shell .admin-review-item button{font-size:12px;min-height:38px;padding:8px 12px}
+.admin-shell .admin-notice,.admin-shell .admin-error{font-size:13px;line-height:1.55;padding:12px 14px}
+
+/* Busca, filtros e paginação do catálogo */
+.admin-shell .catalog-filter-tools{gap:12px;margin-bottom:16px}
+.admin-shell .catalog-filter-tools>label,
+.admin-shell .catalog-filter-tools>label>span{font-size:13px;line-height:1.4;gap:7px}
+.admin-shell .catalog-filter-tools input,.admin-shell .catalog-filter-tools select{min-height:46px;font-size:14px;padding:11px 12px}
+.admin-shell .catalog-filter-summary{font-size:12px;line-height:1.55;gap:10px;padding:13px 0;margin-bottom:14px}
+.admin-shell .catalog-filter-summary .admin-quiet{font-size:12px;min-height:36px;padding:7px 10px}
+.admin-shell .catalog-review-shortcuts{gap:10px;margin-bottom:13px}
+.admin-shell .catalog-review-shortcuts .admin-secondary{font-size:12px;min-height:42px;padding:9px 13px}
+.admin-shell .catalog-pagination{font-size:12px;gap:14px;margin-top:16px;padding-top:15px}
+.admin-shell .catalog-pagination select{font-size:14px;min-height:38px;padding:7px 10px}
+.admin-shell .catalog-pagination .admin-secondary{font-size:12px;min-height:38px;padding:8px 12px}
+
+/* TMDB e galeria de imagens */
+.admin-shell .tmdb-panel-heading>span,.admin-shell .tmdb-image-toolbar>span{font-size:12px;line-height:1.45}
+.admin-shell .tmdb-help,.admin-shell .tmdb-attribution,.admin-shell .tmdb-image-note{font-size:12.5px;line-height:1.6}
+.admin-shell .tmdb-search input{font-size:15px;min-height:48px}
+.admin-shell .tmdb-result{gap:14px;padding:13px}
+.admin-shell .tmdb-result-info strong{font-size:15px;line-height:1.4}
+.admin-shell .tmdb-result-info p{font-size:13px;line-height:1.55}
+.admin-shell .tmdb-result-info small,.admin-shell .tmdb-result-actions>a{font-size:12px;line-height:1.45}
+.admin-shell .tmdb-result-actions .admin-secondary{font-size:12px;min-height:40px}
+.admin-shell .tmdb-candidates-toolbar label{font-size:12.5px}
+.admin-shell .tmdb-candidates-toolbar select{font-size:13px;min-height:40px;padding:8px 10px}
+.admin-shell .tmdb-candidate-row strong{font-size:14px;line-height:1.4}
+.admin-shell .tmdb-candidate-row small{font-size:12px;line-height:1.5}
+.admin-shell .tmdb-candidate-actions .admin-secondary,.admin-shell .tmdb-reject-button{font-size:12px;min-height:38px;padding:8px 11px}
+.admin-shell .tmdb-status-chip{font-size:11.5px}
+.admin-shell .tmdb-backdrop-grid{gap:12px;margin:15px 0 18px}
+.admin-shell .tmdb-backdrop-card>div:last-child{padding:10px;gap:9px}
+.admin-shell .tmdb-backdrop-card small{font-size:12px;line-height:1.4}
+.admin-shell .tmdb-backdrop-card .admin-secondary,.admin-shell .tmdb-selected-button{font-size:12px;min-height:38px;padding:8px 10px}
+.admin-shell .tmdb-selected-badge{font-size:11px;padding:7px 9px}
+.admin-shell .tmdb-selection-title strong{font-size:14px}
+.admin-shell .tmdb-selection-title small{font-size:12px;line-height:1.5}
+.admin-shell .tmdb-selection-preview b{font-size:12px}
+.admin-shell .tmdb-selection-preview code,.admin-shell .tmdb-selection-preview span{font-size:11.5px;line-height:1.5}
+.admin-shell .tmdb-form-label{font-size:13px;line-height:1.5}
+.admin-shell .tmdb-position-label small{font-size:11.5px;line-height:1.5}
+.admin-shell .tmdb-add-selected{min-height:46px;font-size:13px}
+.admin-shell .admin-image-management-row{gap:14px;padding:15px 0}
+.admin-shell .admin-image-management-preview{gap:13px}
+.admin-shell .admin-image-management-preview>img{width:118px}
+.admin-shell .admin-image-management-preview strong{font-size:13px}
+.admin-shell .admin-image-management-preview small{font-size:11.5px;line-height:1.45}
+.admin-shell .admin-image-status{font-size:11px;padding:5px 8px}
+.admin-shell .admin-image-management-actions{gap:8px}
+.admin-shell .admin-image-management-actions .admin-secondary,
+.admin-shell .admin-image-management-actions .catalog-delete-draft{font-size:11.5px;min-height:38px;padding:8px 11px}
+.admin-shell .admin-image-edit-form{gap:12px;padding:15px}
+.admin-shell .admin-image-edit-form input,.admin-shell .admin-image-edit-form select{font-size:13px;min-height:42px}
+.admin-shell .admin-image-edit-actions button{font-size:12px;min-height:40px}
+.admin-shell .admin-image-edit-form>small{font-size:11.5px;line-height:1.5}
+
+/* Prévia, dicas, curiosidades e checklist */
+.admin-shell .challenge-preview-toolbar{padding:16px;gap:16px}
+.admin-shell .challenge-preview-toolbar p{font-size:13px;line-height:1.5}
+.admin-shell .challenge-preview-top{font-size:11px;line-height:1.5}
+.admin-shell .challenge-preview-empty{font-size:13px}
+.admin-shell .challenge-preview-caption small,.admin-shell .challenge-preview-caption span{font-size:12px}
+.admin-shell .challenge-preview-clue>span{font-size:11px}
+.admin-shell .challenge-preview-clue p{font-size:15px;line-height:1.6}
+.admin-shell .challenge-preview-dots button{width:34px;height:34px;font-size:12px}
+.admin-shell .challenge-preview-reveal{min-height:44px;font-size:13px}
+.admin-shell .challenge-preview-answer strong{font-size:17px}
+.admin-shell .challenge-preview-answer p{font-size:13px;line-height:1.6}
+.admin-shell .challenge-preview-disclaimer{font-size:11.5px;line-height:1.55}
+.admin-shell .image-position-tracker{padding:16px}
+.admin-shell .image-position-tracker-heading strong{font-size:14px}
+.admin-shell .image-position-tracker-heading span{font-size:12px}
+.admin-shell .image-position-slots{gap:9px}
+.admin-shell .image-position-slot{padding:9px 7px;gap:7px}
+.admin-shell .image-position-number{font-size:14px}
+.admin-shell .image-position-slot strong{font-size:11.5px}
+.admin-shell .image-position-slot small{font-size:11px}
+.admin-shell .image-position-hint{font-size:12px;line-height:1.55}
+.admin-shell .catalog-text-item{gap:15px;padding:15px 0}
+.admin-shell .catalog-text-item>span{gap:6px}
+.admin-shell .catalog-text-item>span strong{font-size:14px;line-height:1.4}
+.admin-shell .catalog-text-item>span small{font-size:13px;line-height:1.6}
+.admin-shell .catalog-text-item>span em{font-size:11.5px}
+.admin-shell .catalog-text-actions{gap:8px}
+.admin-shell .catalog-text-actions button,.admin-shell .catalog-text-edit button{font-size:12px;min-height:38px;padding:8px 12px}
+.admin-shell .catalog-text-edit{gap:10px}
+.admin-shell .catalog-text-edit textarea,.admin-shell .catalog-text-edit input,.admin-shell .catalog-text-edit select{font-size:14px;min-height:42px}
+.admin-shell .catalog-text-edit label{font-size:12.5px}
+.admin-shell .catalog-duplicate-warning{font-size:12px;line-height:1.55;padding:11px 13px}
+.admin-shell .movie-review-checklist{padding:20px}
+.admin-shell .movie-review-checklist-heading h3{font-size:19px}
+.admin-shell .movie-review-progress{font-size:12px;padding:7px 10px}
+.admin-shell .movie-review-checklist li{padding:12px 13px;gap:11px}
+.admin-shell .review-check-icon{font-size:16px}
+.admin-shell .review-check-label{font-size:13px;line-height:1.5}
+.admin-shell .movie-review-checklist li small{font-size:11.5px;line-height:1.5}
+.admin-shell .admin-approval p{font-size:13px;line-height:1.55}
+.admin-shell .admin-approval button{font-size:13px;min-height:46px}
+
+@media(max-width:900px){
+  .admin-shell .admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .admin-shell .admin-columns{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .admin-shell .admin-content{padding-top:30px}
+  .admin-shell .admin-panel{padding:20px}
+  .admin-shell .admin-content-grid{grid-template-columns:1fr}
+  .admin-shell .catalog-filter-tools{grid-template-columns:1fr}
+  .admin-shell .catalog-filter-summary{align-items:flex-start;flex-direction:column}
+  .admin-shell .admin-image-management-row{grid-template-columns:1fr}
+  .admin-shell .admin-image-management-actions{justify-content:flex-start}
+  .admin-shell .movie-review-checklist li{grid-template-columns:20px minmax(0,1fr)}
+  .admin-shell .movie-review-checklist li small{grid-column:2}
+}
+@media(max-width:560px){
+  .admin-shell .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .admin-shell .admin-stat{padding:15px}
+  .admin-shell .admin-stat strong{font-size:29px}
+  .admin-shell .admin-content{padding-top:24px}
+  .admin-shell .admin-heading{align-items:flex-start;flex-direction:column}
+  .admin-shell .admin-heading .admin-quiet{align-self:flex-start}
+  .admin-shell .admin-panel{padding:16px}
+  .admin-shell .admin-content-grid section{padding:14px}
+  .admin-shell .admin-form-row{grid-template-columns:1fr}
+  .admin-shell .catalog-text-item{flex-direction:column}
+  .admin-shell .catalog-text-actions{justify-content:flex-start;width:100%}
+  .admin-shell .catalog-text-edit{grid-template-columns:1fr}
+  .admin-shell .admin-image-edit-form{grid-template-columns:1fr}
+  .admin-shell .admin-image-edit-form label:first-child{grid-column:auto}
+  .admin-shell .admin-image-edit-actions,.admin-shell .admin-image-edit-form>small{grid-column:auto}
+  .admin-shell .tmdb-backdrop-grid{grid-template-columns:1fr}
+  .admin-shell .tmdb-selection-preview>img{width:115px}
+  .admin-shell .admin-primary,.admin-shell .admin-secondary{font-size:13px}
+}
+@media(max-width:380px){
+  .admin-shell .admin-stats{grid-template-columns:1fr 1fr}
+  .admin-shell .admin-stat small{font-size:12px}
+  .admin-shell .admin-stat strong{font-size:26px}
+  .admin-shell .admin-panel{padding:14px}
+}

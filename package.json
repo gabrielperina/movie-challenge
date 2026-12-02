@@ -1,0 +1,30 @@
+{
+  "name": "movie-challenge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck:worker": "tsc --project worker/tsconfig.json",
+    "db:migrate:local": "wrangler d1 migrations apply movie-challenge-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply movie-challenge-db --remote",
+    "db:migrations:list": "wrangler d1 migrations list movie-challenge-db --local"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.0.0",
+    "@cloudflare/workers-types": "^5.20261108.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Ilustração temporária de teste: DUAS POSSIBILIDADES">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d0b"/><stop offset="1" stop-color="#171e1b"/></linearGradient><radialGradient id="glow"><stop stop-color="#1a633d" stop-opacity=".42"/><stop offset="1" stop-color="#07100b" stop-opacity="0"/></radialGradient></defs>
+<rect width="560" height="360" fill="url(#bg)"/><ellipse cx="280" cy="170" rx="250" ry="190" fill="url(#glow)"/>
+<ellipse cx="160" cy="210" rx="74" ry="42" fill="#e14c62" opacity=".9" transform="rotate(-24 160 210)"/><ellipse cx="310" cy="210" rx="74" ry="42" fill="#4287ff" opacity=".9" transform="rotate(24 310 210)"/><path d="M235 120V300" stroke="#fff" stroke-opacity=".25" stroke-dasharray="5 8"/><text x="28" y="330" fill="#a5f3c4" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">MOVIE CHALLENGE / TESTE 03</text>
+<text x="532" y="42" text-anchor="end" fill="#e7f5eb" opacity=".55" font-family="Arial,sans-serif" font-size="12">DUAS POSSIBILIDADES</text></svg>

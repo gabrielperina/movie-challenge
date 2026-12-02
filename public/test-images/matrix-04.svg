@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Ilustração temporária de teste: CÓDIGO OCULTO">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d0b"/><stop offset="1" stop-color="#171e1b"/></linearGradient><radialGradient id="glow"><stop stop-color="#1a633d" stop-opacity=".42"/><stop offset="1" stop-color="#07100b" stop-opacity="0"/></radialGradient></defs>
+<rect width="560" height="360" fill="url(#bg)"/><ellipse cx="280" cy="170" rx="250" ry="190" fill="url(#glow)"/>
+<path d="M65 110L170 110L210 160L170 210L65 210Z M395 110L500 110L460 160L500 210L395 210Z" fill="none" stroke="#42f58d" stroke-width="5"/><path d="M290 95L245 225" stroke="#42f58d" stroke-width="8"/><g stroke="#42f58d" stroke-opacity=".3"><path d="M60 270H500 M60 300H500 M60 330H500"/></g><text x="28" y="330" fill="#a5f3c4" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">MOVIE CHALLENGE / TESTE 04</text>
+<text x="532" y="42" text-anchor="end" fill="#e7f5eb" opacity=".55" font-family="Arial,sans-serif" font-size="12">CÓDIGO OCULTO</text></svg>

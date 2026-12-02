@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "movie-challenge",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-08",
+  "upload_source_maps": true,
+  // 08:00 America/Sao_Paulo (UTC-3) = 11:00 UTC.
+  "triggers": {
+    "crons": ["0 11 * * *"]
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "movie-challenge-db",
+      "database_id": "9edaf2dd-45fa-4de2-868f-656ede952488",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
