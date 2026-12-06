@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Ilustração temporária de teste: A ESCOLHA">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d0b"/><stop offset="1" stop-color="#171e1b"/></linearGradient><radialGradient id="glow"><stop stop-color="#1a633d" stop-opacity=".42"/><stop offset="1" stop-color="#07100b" stop-opacity="0"/></radialGradient></defs>
-<rect width="560" height="360" fill="url(#bg)"/><ellipse cx="280" cy="170" rx="250" ry="190" fill="url(#glow)"/>
-<circle cx="230" cy="205" r="125" fill="none" stroke="#42f58d" stroke-opacity=".22" stroke-width="2"/><circle cx="230" cy="205" r="88" fill="#101a17" stroke="#42f58d" stroke-width="3"/><path d="M230 116V294 M141 205H319" stroke="#42f58d" stroke-opacity=".4" stroke-width="2"/><circle cx="230" cy="205" r="22" fill="#42f58d"/><text x="28" y="330" fill="#a5f3c4" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">MOVIE CHALLENGE / TESTE 02</text>
-<text x="532" y="42" text-anchor="end" fill="#e7f5eb" opacity=".55" font-family="Arial,sans-serif" font-size="12">A ESCOLHA</text></svg>

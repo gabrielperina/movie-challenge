@@ -120,6 +120,9 @@ function App() {
   const unlockedCount = Math.min(5, Math.max(images.length, clues.length));
   const activeImage = images.find((item) => item.position === selectedIndex + 1);
   const activeClue = clues.find((item) => item.position === selectedIndex + 1);
+  const visiblePreviousChallenges = isHistorical && challengeDate
+    ? previousChallenges.filter((challenge) => challenge.localDate < challengeDate)
+    : previousChallenges;
 
   useEffect(() => {
     if (!imageReveal) return;
@@ -488,7 +491,14 @@ function App() {
     <main className="app-shell cinematic-shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="Movie Challenge início">
-          <span className="brand-mark"><Clapperboard size={19} /></span>
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+              <rect x="1" y="1" width="20" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M5 1v16M17 1v16" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M2.5 5h1M2.5 9h1M2.5 13h1M18.5 5h1M18.5 9h1M18.5 13h1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M9.5 6.2v5.6L14 9z" fill="currentColor" />
+            </svg>
+          </span>
           <span>MOVIE<span className="brand-accent">CHALLENGE</span></span>
         </a>
         <div className="top-actions">
@@ -502,7 +512,7 @@ function App() {
       </header>
 
       <section className="intro cinematic-intro">
-        <span className="eyebrow"><Sparkles size={14} /> UMA EXPERIÊNCIA DE CINEMA</span>
+        <span className="eyebrow eyebrow-ruled">UMA EXPERIÊNCIA DE CINEMA</span>
         <h1>Qual é o <em>filme?</em></h1>
         <p>Uma história, cinco chances e um filme para descobrir.</p>
       </section>
@@ -567,7 +577,7 @@ function App() {
 
             <div className="clue-card cinematic-clue" key={`clue-${selectedIndex}`}>
               <div className="clue-heading">
-                <span className="clue-icon"><Sparkles size={16} /></span>
+                <span className="clue-icon" aria-hidden="true">“</span>
                 <div><small>PISTA {String(selectedIndex + 1).padStart(2, "0")}</small><strong>Uma informação sobre o filme</strong></div>
               </div>
               <p>{activeClue?.text ?? "A próxima pista será liberada após um palpite incorreto."}</p>
@@ -669,7 +679,7 @@ function App() {
         )}
       </section>
 
-      {!isHistorical && previousChallenges.length > 0 && (
+      {visiblePreviousChallenges.length > 0 && (
         <section className="previous-challenges" aria-label="Desafios anteriores">
           <button className="previous-challenges-toggle" onClick={() => {
               setSuggestionsOpen(false);
@@ -682,12 +692,12 @@ function App() {
               <strong>Desafios anteriores</strong>
               <small>Reviva os filmes dos dias anteriores</small>
             </span>
-            <span className="previous-challenges-count">{previousChallenges.length}{historyHasMore ? "+" : ""}</span>
+            <span className="previous-challenges-count">{visiblePreviousChallenges.length}{historyHasMore ? "+" : ""}</span>
             <ChevronDown className={historyExpanded ? "history-chevron expanded" : "history-chevron"} size={19} />
           </button>
           {historyExpanded && (
             <div className="previous-challenges-list">
-              {previousChallenges.map((challenge) => (
+              {visiblePreviousChallenges.map((challenge) => (
                 <button className="previous-challenge-item" key={challenge.id}
                   onClick={() => openPreviousChallenge(challenge.id)}>
                   <span className="previous-challenge-date">
@@ -709,7 +719,7 @@ function App() {
 
       <footer className="footer">
         <span>MOVIE CHALLENGE <b>© 2026</b></span>
-        <span>FEITO PARA QUEM AMA CINEMA <span className="footer-star">✦</span></span>
+        <span>FEITO PARA QUEM AMA CINEMA <span className="footer-star" aria-hidden="true" /></span>
       </footer>
 
       {shareOpen && <div className="modal-backdrop share-backdrop" onClick={() => setShareOpen(false)}>
