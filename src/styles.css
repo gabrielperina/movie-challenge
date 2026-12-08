@@ -746,3 +746,5 @@
 .clue-icon,.clue-icon:hover{background:transparent;border:1px solid #4a2a33;color:var(--red);font:600 26px/1 Georgia,"Times New Roman",serif;padding-top:9px;box-sizing:border-box;transform:none;box-shadow:none}
 .footer-star{display:inline-block;width:7px;height:5px;border:1px solid var(--red);border-radius:1px;margin-left:9px;vertical-align:1px}
 @media(max-width:600px){.eyebrow-ruled::before,.eyebrow-ruled::after{width:14px}}
+
+.skip-attempt-wrap{display:flex;justify-content:flex-end;margin-top:8px}.skip-attempt-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:0;padding:6px 10px;border:1px solid #51434e;border-radius:6px;background:transparent;color:#c8bac5;font:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}.skip-attempt-button:hover:not(:disabled){background:#211a22;border-color:#8f7487;color:#f2eeeb}.skip-attempt-button:disabled{opacity:.55;cursor:not-allowed}

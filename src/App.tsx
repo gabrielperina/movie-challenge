@@ -324,10 +324,10 @@ function App() {
     }
   }
 
-  async function submitGuess(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const guess = answerInput.trim();
-    if (!guess || finished || submitting) return;
+  async function submitGuess(event?: FormEvent<HTMLFormElement>, skipped = false) {
+    event?.preventDefault();
+    const guess = skipped ? "Tentativa pulada" : answerInput.trim();
+    if ((!guess || (!skipped && !answerInput.trim())) || finished || submitting) return;
 
     setSubmitting(true);
     setSuggestionsOpen(false);
@@ -617,6 +617,11 @@ function App() {
                       aria-controls="movie-title-suggestions" />
                     <button type="submit" disabled={!answerInput.trim() || submitting}>
                       {submitting ? <><LoaderCircle className="spin" size={16} /> Analisando...</> : <>Enviar resposta <ArrowRight size={17} /></>}
+                    </button>
+                  </div>
+                  <div className="skip-attempt-wrap">
+                    <button type="button" className="skip-attempt-button" onClick={() => void submitGuess(undefined, true)} disabled={submitting || finished}>
+                      Pular tentativa <ArrowRight size={14} />
                     </button>
                   </div>
                   {suggestionsOpen && (suggestionsLoading || suggestions.length > 0) && (

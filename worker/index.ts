@@ -814,6 +814,7 @@ async function handleGuess(request: Request, db: D1Database, tmdbToken?: string,
   if (typeof body.guess !== "string" || !body.guess.trim() || body.guess.length > 100) {
     return json({ error: "Enter a valid movie title." }, 400);
   }
+  const isSkippedAttempt = body.guess.trim().toLocaleLowerCase() === "tentativa pulada";
 
   const challenge = historicalChallengeId
     ? await getArchivedChallenge(db, historicalChallengeId)
@@ -830,14 +831,14 @@ async function handleGuess(request: Request, db: D1Database, tmdbToken?: string,
     return json({ error: "This participation is already finished.", code: "PARTICIPATION_FINISHED" }, 409);
   }
 
-  const normalizedGuess = normalizeAnswer(body.guess);
+  const normalizedGuess = isSkippedAttempt ? "tentativa pulada" : normalizeAnswer(body.guess);
   if (!normalizedGuess) return json({ error: "Enter a valid movie title." }, 400);
 
   const aliases = await db
     .prepare("SELECT normalized_alias FROM movie_aliases WHERE movie_id = ?")
     .bind(participation.movie_id)
     .all<{ normalized_alias: string }>();
-  const isCorrect = aliases.results.some((alias) => alias.normalized_alias === normalizedGuess);
+  const isCorrect = !isSkippedAttempt && aliases.results.some((alias) => alias.normalized_alias === normalizedGuess);
   const attemptNumber = participation.attempts_used + 1;
   const nextAttempts = attemptNumber;
   const nextStatus = isCorrect ? "won" : attemptNumber >= MAX_ATTEMPTS ? "lost" : "in_progress";
@@ -874,7 +875,7 @@ async function handleGuess(request: Request, db: D1Database, tmdbToken?: string,
        )`,
     )
     .bind(
-      crypto.randomUUID(), participation.id, body.guess.trim(), normalizedGuess,
+      crypto.randomUUID(), participation.id, isSkippedAttempt ? "Tentativa pulada" : body.guess.trim(), normalizedGuess,
       isCorrect ? 1 : 0, attemptNumber, participation.id, nextAttempts, nextStatus,
     );
 
