@@ -730,7 +730,7 @@ function App() {
 
       <footer className="footer">
         <span>MOVIE CHALLENGE <b>© 2026</b></span>
-        <span>FEITO PARA QUEM AMA CINEMA <span className="footer-star" aria-hidden="true" /></span>
+        <span>FEITO PARA QUEM AMA CINEMA <Clapperboard className="footer-star" size={12} strokeWidth={1.8} aria-hidden="true" /></span>
       </footer>
 
       {shareOpen && <div className="modal-backdrop share-backdrop" onClick={() => setShareOpen(false)}>
