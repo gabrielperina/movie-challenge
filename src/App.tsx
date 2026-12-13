@@ -92,6 +92,7 @@ function App() {
   const [scoreEligible, setScoreEligible] = useState(false);
   const [challengeDate, setChallengeDate] = useState("");
   const [previousChallenges, setPreviousChallenges] = useState<PreviousChallenge[]>([]);
+  const [historyCurrentDate, setHistoryCurrentDate] = useState("");
   const [historyExpanded, setHistoryExpanded] = useState(false);
   const [historyHasMore, setHistoryHasMore] = useState(false);
   const [historyCursor, setHistoryCursor] = useState<string | null>(null);
@@ -120,9 +121,9 @@ function App() {
   const unlockedCount = Math.min(5, Math.max(images.length, clues.length));
   const activeImage = images.find((item) => item.position === selectedIndex + 1);
   const activeClue = clues.find((item) => item.position === selectedIndex + 1);
-  const visiblePreviousChallenges = isHistorical && challengeDate
-    ? previousChallenges.filter((challenge) => challenge.localDate < challengeDate)
-    : previousChallenges;
+  // Keep the history anchored to today's date, even while an older challenge
+  // is open. The user can navigate to any published day from the same list.
+  const visiblePreviousChallenges = previousChallenges;
 
   useEffect(() => {
     if (!imageReveal) return;
@@ -227,6 +228,7 @@ function App() {
           if (historyResponse.ok) {
             const history = await historyResponse.json() as ChallengeHistoryPayload;
             setPreviousChallenges(history.challenges ?? []);
+            setHistoryCurrentDate(history.currentDate ?? "");
             setHistoryHasMore(history.hasMore ?? false);
             setHistoryCursor(history.nextCursor ?? null);
           }
@@ -279,6 +281,7 @@ function App() {
       const response = await fetch(`/api/challenges/history?before=${encodeURIComponent(historyCursor)}`);
       const payload = await response.json() as ChallengeHistoryPayload;
       if (!response.ok) throw new Error("Não foi possível carregar mais desafios anteriores.");
+      if (payload.currentDate) setHistoryCurrentDate(payload.currentDate);
       const nextItems = payload.challenges ?? [];
       setPreviousChallenges((current) => {
         const knownIds = new Set(current.map((item) => item.id));
@@ -706,7 +709,10 @@ function App() {
                 <button className="previous-challenge-item" key={challenge.id}
                   onClick={() => openPreviousChallenge(challenge.id)}>
                   <span className="previous-challenge-date">
-                    <strong>{getChallengeDateLabel(challenge.localDate, challengeDate || challenge.localDate)}</strong>
+                    <strong>{getChallengeDateLabel(
+                      challenge.localDate,
+                      historyCurrentDate || new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }),
+                    )}</strong>
                     <small>{formatChallengeDate(challenge.localDate)}</small>
                   </span>
                   <span className="previous-challenge-open">Jogar novamente <ArrowRight size={15} /></span>
